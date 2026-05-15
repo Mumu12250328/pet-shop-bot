@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宠物用品商城 - 客服小可</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 左侧：商品信息设置区 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>🏪 店铺设置</h2>
+        <p class="sidebar-subtitle">填写在售商品信息，让客服更精准推荐</p>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label" for="productContext">📦 在售商品/活动信息</label>
+        <textarea
+          id="productContext"
+          class="product-textarea"
+          placeholder="例：新到货皇家小型犬粮 ¥168/2kg，满299减20，满499减50……"
+          rows="6"
+        ></textarea>
+        <button id="syncProductsBtn" class="btn btn-outline">🔄 同步到客服</button>
+        <span id="syncStatus" class="sync-status"></span>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">📋 知识库商品速览</label>
+        <div id="productList" class="product-list">
+          <p class="loading-text">加载中…</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">📦 物流查询</label>
+        <div class="logistics-row">
+          <input
+            type="text"
+            id="orderNoInput"
+            class="order-input"
+            placeholder="输入订单号，如 DD20260515001"
+            autocomplete="off"
+          />
+          <button id="queryLogisticsBtn" class="btn btn-primary btn-sm">查询</button>
+        </div>
+        <div id="logisticsResult" class="logistics-result"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">💡 快捷提问</label>
+        <div class="quick-questions">
+          <button class="quick-btn" data-text="我家养了一只3个月大的金毛幼犬，推荐什么狗粮？">🐶 金毛幼犬吃什么粮？</button>
+          <button class="quick-btn" data-text="我家英短最近掉毛好严重，有什么办法？">🐱 英短掉毛怎么办？</button>
+          <button class="quick-btn" data-text="我家猫不爱喝水怎么办？">🐱 猫咪不喝水</button>
+          <button class="quick-btn" data-text="法斗夏天遛狗要注意什么？">🐶 法斗夏天护理</button>
+          <button class="quick-btn" data-text="狗狗换粮后拉软便了怎么办？">🐶 换粮拉肚子</button>
+          <button class="quick-btn" data-text="这个狗粮能不能便宜点？">💰 议价试一下</button>
+          <button class="quick-btn" data-text="帮我查下订单 DD20260515001 的物流">📦 查物流</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧：聊天窗口 -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="agent-avatar">🐾</div>
+        <div>
+          <h1 class="agent-name">小可 - 宠物店客服</h1>
+          <p class="agent-status">🟢 在线 · 秒回</p>
+        </div>
+        <button id="clearChatBtn" class="btn btn-sm btn-ghost">清空对话</button>
+      </header>
+
+      <div id="chatMessages" class="chat-messages">
+        <div class="message assistant">
+          <div class="message-avatar">🐾</div>
+          <div class="message-bubble">
+            <p>嗨亲！我是小可，这家店的店主 🐱🐶</p>
+            <p>家里缺啥跟我说，毛孩子什么情况告诉我，我帮你挑～</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-row">
+          <input
+            type="text"
+            id="userInput"
+            class="chat-input"
+            placeholder="输入你的问题，例如：我家柯基3个月大，该买什么粮？"
+            autocomplete="off"
+          />
+          <button id="sendBtn" class="btn btn-primary">发送</button>
+        </div>
+        <p class="input-hint">按 Enter 发送 · 最多4轮追问</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
